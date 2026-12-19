@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کلید دانش</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--text:#1f2430;--muted:#6b7180;--accent:#4f46e5;--accent2:#e8e7fd;--line:#dfe2ec;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:560px;margin:0 auto;padding:20px 14px 40px}
+h1{margin:0 0 4px;font-size:1.5rem;text-align:center}
+.sub{color:var(--muted);text-align:center;margin:0 0 16px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin-bottom:14px}
+.btn{font:inherit;border:0;border-radius:12px;padding:12px 18px;background:var(--accent);color:#fff;cursor:pointer;font-weight:700}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--accent2);color:var(--accent)}
+.item{background:var(--accent2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:8px 0}
+.item:active{transform:scale(.98)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.9rem;color:var(--muted)}
+.back{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:4px 8px}
+.content{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;line-height:2}
+.content ul{margin:6px 0;padding-right:20px}
+.q{font-size:1.1rem;margin:6px 0 12px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--accent2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;cursor:pointer;text-align:right}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{text-align:center;font-weight:700;margin:10px 0;min-height:1.6em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.levels button{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--accent2);color:var(--text);font:inherit;cursor:pointer;font-weight:700}
+.levels button.easy{background:#dcfce7;color:#166534;border-color:#16a34a}
+.levels button.medium{background:#dbeafe;color:#1e40af;border-color:#2563eb}
+.levels button.hard{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+.levels button.gifted{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+.score{text-align:center;font-size:2rem;font-weight:700;margin:10px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var DATA = {
+  grades: [
+    {
+      id: "kg1",
+      name: "مهدکودک ۱",
+      emoji: "🧸",
+      subjects: [
+        {
+          id: "colors",
+          name: "شناخت رنگ‌ها",
+          chapters: [
+            {
+              id: "c1",
+              title: "رنگ‌های اصلی",
+              content: [
+                { type: "text", text: "رنگ‌های اصلی سه‌تا هستند: قرمز، زرد، آبی." },
+                { type: "list", items: ["قرمز + زرد = نارنجی", "زرد + آبی = سبز", "قرمز + آبی = بنفش"] }
+              ],
+              quizzes: {
+                easy: [
+                  { q: "رنگ موز معمولاً چیست؟", options: ["زرد", "آبی", "بنفش", "سبز"], answer: 0 }
+                ],
+                medium: [],
+                hard: [],
+                gifted: []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "g1",
+      name: "پایه اول ابتدایی",
+      emoji: "📖",
+      subjects: [
+        {
+          id: "farsi1",
+          name: "فارسی",
+          chapters: [
+            {
+              id: "fa1",
+              title: "فصل ۱: الفبا",
+              content: [
+                { type: "text", text: "زبان فارسی ۳۲ حرف دارد." }
+              ],
+              quizzes: {
+                easy: [
+                  { q: "اولین حرف الفبای فارسی کدام است؟", options: ["ا", "ب", "ی", "م"], answer: 0 }
+                ],
+                medium: [],
+                hard: [],
+                gifted: []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+var $ = function(i){ return document.getElementById(i); };
+var S = {};
+function saveProgress(){ try{ localStorage.setItem("kd_prog", JSON.stringify(S.prog||{})); }catch(e){} }
+function loadProgress(){ try{ S.prog = JSON.parse(localStorage.getItem("kd_prog")||"{}"); }catch(e){ S.prog={}; } }
+function gradeById(id){ return DATA.grades.find(function(g){return g.id===id}); }
+function subjectById(gid, sid){ var g=gradeById(gid); return g?g.subjects.find(function(s){return s.id===sid}):null; }
+function chapterById(gid, sid, cid){ var s=subjectById(gid, sid); return s?s.chapters.find(function(c){return c.id===cid}):null; }
+function render(html){ $("app").innerHTML = html; window.scrollTo(0,0); }
+
+function showHome(){
+  var h = '<h1>🔑 کلید دانش</h1><p class="sub">از مهدکودک تا پایه دوازدهم</p>';
+  DATA.grades.forEach(function(g){
+    h += '<div class="card"><div class="item" onclick="showGrade(\''+g.id+'\')"><span>'+g.emoji+' '+g.name+'</span><span>◀</span></div></div>';
+  });
+  render(h);
+}
+function showGrade(gid){
+  var g = gradeById(gid);
+  if(!g) return;
+  var h = '<div class="top"><button class="back" onclick="showHome()">→ خانه</button><span>'+g.name+'</span></div>';
+  g.subjects.forEach(function(s){
+    h += '<div class="card"><div class="item" onclick="showSubject(\''+gid+'\',\''+s.id+'\')"><span>📘 '+s.name+'</span><span>◀</span></div></div>';
+  });
+  render(h);
+}
+function showSubject(gid, sid){
+  var s = subjectById(gid, sid); var g = gradeById(gid);
+  if(!s) return;
+  var h = '<div class="top"><button class="back" onclick="showGrade(\''+gid+'\')">→ '+g.name+'</button><span>'+s.name+'</span></div>';
+  s.chapters.forEach(function(c, idx){
+    var key = gid+"_"+sid+"_"+c.id;
+    var done = S.prog[key] ? " ✅" : "";
+    h += '<div class="card"><div class="item" onclick="showChapter(\''+gid+'\',\''+sid+'\',\''+c.id+'\')"><span>فصل '+(idx+1)+': '+c.title+done+'</span><span>◀</span></div></div>';
+  });
+  render(h);
+}
+function showChapter(gid, sid, cid){
+  var c = chapterById(gid, sid, cid); var g = gradeById(gid); var s = subjectById(gid, sid);
+  if(!c) return;
+  var h = '<div class="top"><button class="back" onclick="showSubject(\''+gid+'\',\''+sid+'\')">→ '+s.name+'</button><span>'+c.title+'</span></div>';
+  h += '<h1>'+c.title+'</h1><div class="content">';
+  c.content.forEach(function(b){
+    if(b.type==="text") h += '<p>'+b.text+'</p>';
+    else if(b.type==="list") h += '<ul>'+b.items.map(function(i){return '<li>'+i+'</li>'}).join("")+'</ul>';
+  });
+  h += '</div><div class="card"><b>آزمون این فصل</b><div class="levels">';
+  ["easy","medium","hard","gifted"].forEach(function(lv){
+    var names = {easy:"ساده",medium:"متوسط",hard:"دشوار",gifted:"تیزهوشان"};
+    var count = (c.quizzes && c.quizzes[lv]) ? c.quizzes[lv].length : 0;
+    h += '<button class="'+lv+'" onclick="startQuiz(\''+gid+'\',\''+sid+'\',\''+cid+'\',\''+lv+'\')" '+(count?'':'disabled')+'>'+names[lv]+'<br><small>'+count+' سوال</small></button>';
+  });
+  h += '</div></div>';
+  render(h);
+}
+function startQuiz(gid, sid, cid, lv){
+  var c = chapterById(gid, sid, cid);
+  var qs = (c.quizzes && c.quizzes[lv]) || [];
+  if(!qs.length) return alert("سوالی برای این سطح نیست");
+  S.quiz = { gid:gid, sid:sid, cid:cid, lv:lv, qs:qs, idx:0, correct:0 };
+  showQuestion();
+}
+function showQuestion(){
+  var q = S.quiz.qs[S.quiz.idx];
+  var h = '<div class="top"><span>سوال '+(S.quiz.idx+1)+' از '+S.quiz.qs.length+'</span></div>';
+  h += '<div class="card"><div class="q">'+q.q+'</div><div class="opts" id="opts">';
+  q.options.forEach(function(opt, i){
+    h += '<button onclick="answer('+i+')">'+opt+'</button>';
+  });
+  h += '</div><div class="fb" id="fb"></div></div>';
+  render(h);
+}
+function answer(i){
+  var q = S.quiz.qs[S.quiz.idx];
+  var fb = $("fb");
+  var opts = $("opts").querySelectorAll("button");
+  opts.forEach(function(b){ b.disabled = true; });
+  var ok = i === q.answer;
+  opts[i].classList.add(ok ? "right" : "wrong");
+  if(!ok) opts[q.answer].classList.add("right");
+  fb.className = "fb " + (ok ? "ok" : "bad");
+  fb.textContent = ok ? "✅ آفرین!" : "❌ پاسخ درست: " + q.options[q.answer];
+  if(ok) S.quiz.correct++;
+  setTimeout(function(){
+    S.quiz.idx++;
+    if(S.quiz.idx >= S.quiz.qs.length) endQuiz();
+    else showQuestion();
+  }, ok ? 1200 : 2200);
+}
+function endQuiz(){
+  var total = S.quiz.qs.length; var correct = S.quiz.correct;
+  var pct = Math.round(correct/total*100);
+  var key = S.quiz.gid+"_"+S.quiz.sid+"_"+S.quiz.cid;
+  if(pct >= 60){ S.prog[key] = { best: pct }; saveProgress(); }
+  var h = '<h1>🏁 پایان آزمون</h1><div class="card"><div class="score">'+correct+' از '+total+'</div>';
+  h += '<p class="sub">'+pct+'٪</p>';
+  h += '<button class="btn" onclick="startQuiz(\''+S.quiz.gid+'\',\''+S.quiz.sid+'\',\''+S.quiz.cid+'\',\''+S.quiz.lv+'\')">تکرار</button> ';
+  h += '<button class="btn sec" onclick="showHome()">خانه</button></div>';
+  render(h);
+}
+loadProgress();
+showHome();
+</script>
+</body>
+</html>
