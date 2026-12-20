@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کلید دانش</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg1:#eef2ff; --bg2:#fdf2f8; --bg3:#ecfeff;
+  --card:rgba(255,255,255,0.78);
+  --card-solid:#ffffff;
+  --text:#1e1b4b;
+  --muted:#6b7280;
+  --accent:#6366f1;
+  --accent2:#a5b4fc;
+  --accent-soft:#e0e7ff;
+  --line:rgba(99,102,241,0.15);
+  --ok:#10b981;
+  --bad:#ef4444;
+  --gold:#f59e0b;
+  --shadow:0 8px 32px rgba(99,102,241,0.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg1:#0f172a; --bg2:#1e1b4b; --bg3:#0c4a6e;
+    --card:rgba(30,27,75,0.65);
+    --card-solid:#1e1b4b;
+    --text:#e0e7ff;
+    --muted:#94a3b8;
+    --accent:#818cf8;
+    --accent2:#6366f1;
+    --accent-soft:#312e81;
+    --line:rgba(129,140,248,0.2);
+    --shadow:0 8px 32px rgba(0,0,0,0.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  line-height:1.8;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+
+/* ---------- هدر ---------- */
+.header{text-align:center;margin-bottom:32px;animation:fadeDown .5s ease}
+.logo{
+  font-size:3.2rem;margin-bottom:8px;
+  display:inline-block;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1{font-size:2.1rem;font-weight:900;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,var(--accent),#ec4899);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.sub{color:var(--muted);font-size:1.05rem;margin-top:6px;font-weight:500}
+
+/* ---------- کارت‌ها ---------- */
+.card{
+  background:var(--card);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:22px 20px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+  animation:fadeUp .4s ease backwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- آیتم‌های لیست ---------- */
+.item{
+  background:linear-gradient(135deg,var(--accent-soft),var(--card-solid));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 20px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:700;
+  font-size:1.1rem;
+  margin:10px 0;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.item:active{transform:scale(.97)}
+.item span:first-child{display:flex;align-items:center;gap:10px}
+.item span:last-child{color:var(--accent);font-size:1.3rem;transition:transform .2s}
+.item:active span:last-child{transform:translateX(-5px)}
+
+/* ---------- نوار بالا ---------- */
+.top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;font-size:1rem;color:var(--muted);
+  padding:0 4px;
+}
+.back{
+  background:var(--card);border:1px solid var(--line);
+  color:var(--accent);font:inherit;font-weight:700;font-size:1rem;
+  cursor:pointer;padding:10px 16px;border-radius:14px;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:transform .15s;
+  box-shadow:var(--shadow);
+}
+.back:active{transform:scale(.95)}
+
+/* ---------- محتوا ---------- */
+.content{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:22px;margin-bottom:18px;
+  line-height:2.2;box-shadow:var(--shadow);
+  font-size:1.05rem;
+}
+.content h3{
+  margin:16px 0 8px;font-size:1.25rem;color:var(--accent);
+  font-weight:700;
+}
+.content p{margin:10px 0}
+.content ul{margin:10px 0;padding-right:24px}
+.content li{margin:8px 0}
+.content li::marker{color:var(--accent)}
+
+/* ---------- تمرین و مثال ---------- */
+.example{
+  background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(16,185,129,0.05));
+  border:1px solid rgba(16,185,129,0.3);
+  border-radius:16px;padding:16px;margin:12px 0;
+  border-right:5px solid var(--ok);
+  font-size:1.05rem;
+}
+.example b{color:#059669;font-weight:700}
+@media (prefers-color-scheme:dark){.example b{color:#34d399}}
+
+/* ---------- تیزهوشان ---------- */
+.gifted-box{
+  background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.05));
+  border:1px solid rgba(245,158,11,0.35);
+  border-radius:16px;padding:16px;margin:12px 0;
+  border-right:5px solid var(--gold);
+  font-size:1.05rem;
+}
+.gifted-box b{color:#b45309;font-weight:700}
+@media (prefers-color-scheme:dark){.gifted-box b{color:#fbbf24}}
+
+/* ---------- آزمون ---------- */
+.q{font-size:1.25rem;margin:14px 0 18px;font-weight:700;line-height:2}
+.opts{display:grid;gap:12px}
+.opts button{
+  background:var(--card-solid);color:var(--text);
+  border:1.5px solid var(--line);border-radius:16px;
+  padding:16px;font:inherit;font-size:1.05rem;cursor:pointer;text-align:right;
+  font-weight:500;transition:all .2s;
+}
+.opts button:active{transform:scale(.98)}
+.opts button.right{
+  background:var(--ok);color:#fff;border-color:var(--ok);
+  animation:pop .3s ease;
+}
+.opts button.wrong{
+  background:var(--bad);color:#fff;border-color:var(--bad);
+  animation:shake .4s ease;
+}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.fb{text-align:center;font-weight:700;margin:14px 0;min-height:1.8em;font-size:1.15rem}
+.fb.ok{color:var(--ok)}
+.fb.bad{color:var(--bad)}
+
+/* ---------- سطوح آزمون ---------- */
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.levels button{
+  padding:16px 12px;border-radius:16px;border:1.5px solid;
+  font:inherit;font-size:1rem;cursor:pointer;font-weight:700;
+  transition:transform .15s;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.levels button:active{transform:scale(.96)}
+.levels button.easy{background:#dcfce7;color:#166534;border-color:#16a34a}
+.levels button.medium{background:#dbeafe;color:#1e40af;border-color:#2563eb}
+.levels button.hard{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+.levels button.gifted{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+@media (prefers-color-scheme:dark){
+  .levels button.easy{background:#14532d;color:#86efac;border-color:#16a34a}
+  .levels button.medium{background:#1e3a8a;color:#93c5fd;border-color:#2563eb}
+  .levels button.hard{background:#7f1d1d;color:#fca5a5;border-color:#dc2626}
+  .levels button.gifted{background:#78350f;color:#fcd34d;border-color:#f59e0b}
+}
+.levels button small{font-weight:400;font-size:.8rem;opacity:.8}
+
+/* ---------- دکمه‌ها ---------- */
+.btn{
+  font:inherit;font-size:1.05rem;border:0;border-radius:16px;
+  padding:16px 24px;background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  color:#fff;cursor:pointer;font-weight:700;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 16px rgba(99,102,241,0.35);
+}
+.btn:active{transform:scale(.96);box-shadow:0 2px 8px rgba(99,102,241,0.25)}
+.btn.sec{
+  background:var(--card-solid);color:var(--accent);
+  border:1.5px solid var(--accent);box-shadow:none;
+}
+
+/* ---------- نتیجه آزمون ---------- */
+.score{
+  text-align:center;font-size:3rem;font-weight:900;
+  margin:18px 0 10px;
+  background:linear-gradient(135deg,var(--accent),#ec4899);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.percent{text-align:center;font-size:1.6rem;font-weight:700;color:var(--accent);margin-bottom:18px}
+
+/* ---------- گروه‌بندی و ردیف ---------- */
+.group-title{
+  font-size:1.15rem;font-weight:700;color:var(--accent);
+  margin:24px 6px 12px;display:flex;align-items:center;gap:8px;
+  animation:fadeUp .3s ease backwards;
+}
+.row{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(110px, 1fr));
+  gap:14px;
+  margin-bottom:10px;
+}
+.row-item{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px 10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  text-align:center;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:var(--shadow);
+  animation:fadeUp .35s ease backwards;
+}
+.row-item:active{transform:scale(.95)}
+.row-emoji{font-size:2rem;line-height:1}
+.row-name{font-size:.95rem;font-weight:700;color:var(--text)}
+
+/* ---------- اسکرول‌بار ---------- */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:5px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var DATA = { grades: [] };
+var DATA_FILES = [
+  "data/kg1.js",
+  "data/kg2.js",
+  "data/g1.js",
+  "data/g2.js",
+  "data/g3.js",
+  "data/g4.js",
+  "data/g5.js",
+  "data/g6.js",
+  "data/g7.js",
+  "data/g8.js",
+  "data/g9.js",
+  "data/g10.js",
+  "data/g11.js",
+  "data/g12.js"
+];
+
+function loadAllData(callback){
+  var loaded = 0;
+  if(DATA_FILES.length === 0){ callback(); return; }
+  DATA_FILES.forEach(function(file){
+    var s = document.createElement("script");
+    s.src = file;
+    s.onload = function(){ loaded++; if(loaded === DATA_FILES.length) callback(); };
+    s.onerror = function(){ loaded++; if(loaded === DATA_FILES.length) callback(); };
+    document.head.appendChild(s);
+  });
+}
+
+var $ = function(i){ return document.getElementById(i); };
+var S = {};
+function saveProgress(){ try{ localStorage.setItem("kd_prog", JSON.stringify(S.prog||{})); }catch(e){} }
+function loadProgress(){ try{ S.prog = JSON.parse(localStorage.getItem("kd_prog")||"{}"); }catch(e){ S.prog={}; } }
+function gradeById(id){ return DATA.grades.find(function(g){return g.id===id}); }
+function sectionById(gid, sid){ var g=gradeById(gid); return g?g.sections.find(function(s){return s.id===sid}):null; }
+function subjectById(gid, sid, subid){ var s=sectionById(gid, sid); return s?s.subjects.find(function(x){return x.id===subid}):null; }
+function findSubject(gid, sid, ssid, subid){
+  var s = sectionById(gid, sid);
+  if(!s) return null;
+  if(ssid){
+    var ss = s.subsections.find(function(x){return x.id===ssid});
+    return ss ? ss.subjects.find(function(x){return x.id===subid}) : null;
+  }
+  return s.subjects.find(function(x){return x.id===subid});
+}
+function render(html){ $("app").innerHTML = html; window.scrollTo(0,0); }
+
+// ---------- خانه ----------
+function showHome(){
+  var h = '<div class="header"><span class="logo">🔑</span><h1>کلید دانش</h1><p class="sub">از مهدکودک تا پایه دوازدهم</p></div>';
+
+  var groups = [
+    { title: "🧸 مهدکودک", ids: ["kg1","kg2"] },
+    { title: "📚 ابتدایی", ids: ["g1","g2","g3","g4","g5","g6"] },
+    { title: "📖 متوسطه اول", ids: ["g7","g8","g9"] },
+    { title: "🎓 متوسطه دوم", ids: ["g10","g11","g12"] }
+  ];
+
+  groups.forEach(function(grp){
+    h += '<div class="group-title">'+grp.title+'</div>';
+    h += '<div class="row">';
+    grp.ids.forEach(function(id){
+      var g = gradeById(id);
+      if(!g) return;
+      var shortName = g.name.replace(/^مهدکودک /,'').replace(/^پایه /,'').replace(/ ابتدایی$/,'');
+      h += '<div class="row-item" onclick="showGrade(\''+g.id+'\')"><span class="row-emoji">'+g.emoji+'</span><span class="row-name">'+shortName+'</span></div>';
+    });
+    h += '</div>';
+  });
+
+  render(h);
+}
+
+// ---------- پایه ----------
+function showGrade(gid){
+  var g = gradeById(gid); if(!g) return;
+  var h = '<div class="top"><button class="back" onclick="showHome()">→ خانه</button><span>'+g.name+'</span></div><h1>'+g.emoji+' '+g.name+'</h1>';
+  g.sections.forEach(function(s){
+    h += '<div class="card"><div class="item" onclick="showSection(\''+gid+'\',\''+s.id+'\')"><span>'+s.name+'</span><span>◀</span></div></div>';
+  });
+  render(h);
+}
+
+// ---------- بخش ----------
+function showSection(gid, sid){
+  var s = sectionById(gid, sid); var g = gradeById(gid); if(!s) return;
+  var h = '<div class="top"><button class="back" onclick="showGrade(\''+gid+'\')">→ '+g.name+'</button><span>'+s.name+'</span></div><h1>'+s.name+'</h1>';
+  if(s.subsections && s.subsections.length){
+    s.subsections.forEach(function(ss){
+      h += '<div class="card"><div class="item" onclick="showSubsection(\''+gid+'\',\''+sid+'\',\''+ss.id+'\')"><span>'+ss.name+'</span><span>◀</span></div></div>';
+    });
+    render(h); return;
+  }
+  if(s.subjects && s.subjects.length){
+    s.subjects.forEach(function(sub){
+      h += '<div class="card"><div class="item" onclick="showSubject(\''+gid+'\',\''+sid+'\',\''+sub.id+'\')"><span>📘 '+sub.name+'</span><span>◀</span></div></div>';
+    });
+  } else h += '<div class="card"><p class="sub">هنوز محتوایی ثبت نشده.</p></div>';
+  render(h);
+}
+
+// ---------- زیربخش (رشته) ----------
+function showSubsection(gid, sid, ssid){
+  var s = sectionById(gid, sid);
+  var ss = s.subsections.find(function(x){return x.id===ssid});
+  if(!ss) return;
+  var h = '<div class="top"><button class="back" onclick="showSection(\''+gid+'\',\''+sid+'\')">→ '+s.name+'</button><span>'+ss.name+'</span></div><h1>'+ss.name+'</h1>';
+  if(ss.subjects && ss.subjects.length){
+    ss.subjects.forEach(function(sub){
+      h += '<div class="card"><div class="item" onclick="showSubjectInSub(\''+gid+'\',\''+sid+'\',\''+ssid+'\',\''+sub.id+'\')"><span>📘 '+sub.name+'</span><span>◀</span></div></div>';
+    });
+  } else h += '<div class="card"><p class="sub">هنوز کتابی ثبت نشده.</p></div>';
+  render(h);
+}
+
+// ---------- کتاب/موضوع ----------
+function showSubject(gid, sid, subid){
+  var sub = subjectById(gid, sid, subid); var s = sectionById(gid, sid); if(!sub) return;
+  var h = '<div class="top"><button class="back" onclick="showSection(\''+gid+'\',\''+sid+'\')">→ '+s.name+'</button><span>'+sub.name+'</span></div><h1>📘 '+sub.name+'</h1>';
+  if(sub.chapters && sub.chapters.length){
+    sub.chapters.forEach(function(c, idx){
+      h += '<div class="card"><div class="item" onclick="showChapter(\''+gid+'\',\''+sid+'\',\'\',\''+subid+'\',\''+c.id+'\')"><span>فصل '+(idx+1)+': '+c.title+'</span><span>◀</span></div></div>';
+    });
+  } else h += '<div class="card"><p class="sub">هنوز فصلی ثبت نشده.</p></div>';
+  render(h);
+}
+
+// ---------- کتاب داخل زیربخش ----------
+function showSubjectInSub(gid, sid, ssid, subid){
+  var sub = findSubject(gid, sid, ssid, subid);
+  var s = sectionById(gid, sid);
+  var ss = s.subsections.find(function(x){return x.id===ssid});
+  if(!sub) return;
+  var h = '<div class="top"><button class="back" onclick="showSubsection(\''+gid+'\',\''+sid+'\',\''+ssid+'\')">→ '+ss.name+'</button><span>'+sub.name+'</span></div><h1>📘 '+sub.name+'</h1>';
+  if(sub.chapters && sub.chapters.length){
+    sub.chapters.forEach(function(c, idx){
+      h += '<div class="card"><div class="item" onclick="showChapter(\''+gid+'\',\''+sid+'\',\''+ssid+'\',\''+subid+'\',\''+c.id+'\')"><span>فصل '+(idx+1)+': '+c.title+'</span><span>◀</span></div></div>';
+    });
+  } else h += '<div class="card"><p class="sub">هنوز فصلی ثبت نشده.</p></div>';
+  render(h);
+}
+
+// ---------- فصل ----------
+function showChapter(gid, sid, ssid, subid, cid){
+  var sub = findSubject(gid, sid, ssid, subid);
+  var c = sub ? sub.chapters.find(function(x){return x.id===cid}) : null;
+  if(!c) return;
+  var back = ssid
+    ? 'showSubjectInSub(\''+gid+'\',\''+sid+'\',\''+ssid+'\',\''+subid+'\')'
+    : 'showSubject(\''+gid+'\',\''+sid+'\',\''+subid+'\')';
+  var h = '<div class="top"><button class="back" onclick="'+back+'">→ '+sub.name+'</button><span>'+c.title+'</span></div><h1>'+c.title+'</h1>';
+  if(c.lessons && c.lessons.length){
+    c.lessons.forEach(function(l, idx){
+      var key = gid+"_"+sid+"_"+(ssid||"")+"_"+subid+"_"+cid+"_"+l.id;
+      var done = S.prog[key] ? " ✅" : "";
+      h += '<div class="card"><div class="item" onclick="showLesson(\''+gid+'\',\''+sid+'\',\''+ssid+'\',\''+subid+'\',\''+cid+'\',\''+l.id+'\')"><span>درس '+(idx+1)+': '+l.title+done+'</span><span>◀</span></div></div>';
+    });
+  } else h += '<div class="card"><p class="sub">هنوز درسی ثبت نشده.</p></div>';
+  render(h);
+}
+
+// ---------- درس ----------
+function showLesson(gid, sid, ssid, subid, cid, lid){
+  var sub = findSubject(gid, sid, ssid, subid);
+  var c = sub ? sub.chapters.find(function(x){return x.id===cid}) : null;
+  var l = c ? c.lessons.find(function(x){return x.id===lid}) : null;
+  if(!l) return;
+  var h = '<div class="top"><button class="back" onclick="showChapter(\''+gid+'\',\''+sid+'\',\''+ssid+'\',\''+subid+'\',\''+cid+'\')">→ '+c.title+'</button><span>'+l.title+'</span></div><h1>'+l.title+'</h1>';
+  if(l.content && l.content.length){
+    h += '<div class="content">';
+    l.content.forEach(function(b){
+      if(b.type==="text") h += '<p>'+b.text+'</p>';
+      else if(b.type==="list") h += '<ul>'+b.items.map(function(i){return '<li>'+i+'</li>'}).join("")+'</ul>';
+      else if(b.type==="heading") h += '<h3>'+b.text+'</h3>';
+    });
+    h += '</div>';
+  }
+  if(l.examples && l.examples.length){
+    h += '<div class="card"><h2>📝 تمرین و مثال</h2>';
+    l.examples.forEach(function(ex, i){ h += '<div class="example"><b>مثال '+(i+1)+':</b> '+ex+'</div>'; });
+    h += '</div>';
+  }
+  if(l.quiz){
+    h += '<div class="card"><h2>📝 آزمون پایان درس</h2><div class="levels">';
+    ["easy","medium","hard","gifted"].forEach(function(lv){
+      var names = {easy:"ساده",medium:"متوسط",hard:"دشوار",gifted:"تیزهوشان"};
+      var count = (l.quiz[lv]) ? l.quiz[lv].length : 0;
+      h += '<button class="'+lv+'" onclick="startQuiz(\''+gid+'\',\''+sid+'\',\''+ssid+'\',\''+subid+'\',\''+cid+'\',\''+lid+'\',\''+lv+'\')" '+(count?'':'disabled')+'>'+names[lv]+'<br><small>'+count+' سوال</small></button>';
+    });
+    h += '</div></div>';
+  }
+  if(l.gifted && l.gifted.length){
+    h += '<div class="card"><h2>🌟 بخش تیزهوشان</h2>';
+    l.gifted.forEach(function(g, i){ h += '<div class="gifted-box"><b>سوال '+(i+1)+':</b> '+g+'</div>'; });
+    h += '</div>';
+  }
+  render(h);
+}
+
+// ---------- آزمون ----------
+function startQuiz(gid, sid, ssid, subid, cid, lid, lv){
+  var sub = findSubject(gid, sid, ssid, subid);
+  var c = sub ? sub.chapters.find(function(x){return x.id===cid}) : null;
+  var l = c ? c.lessons.find(function(x){return x.id===lid}) : null;
+  var qs = (l && l.quiz && l.quiz[lv]) || [];
+  if(!qs.length) return alert("سوالی برای این سطح نیست");
+  S.quiz = { gid:gid, sid:sid, ssid:ssid, subid:subid, cid:cid, lid:lid, lv:lv, qs:qs, idx:0, correct:0 };
+  showQuestion();
+}
+function showQuestion(){
+  var q = S.quiz.qs[S.quiz.idx];
+  var h = '<div class="top"><span>سوال '+(S.quiz.idx+1)+' از '+S.quiz.qs.length+'</span><span>سطح: '+({easy:"ساده",medium:"متوسط",hard:"دشوار",gifted:"تیزهوشان"})[S.quiz.lv]+'</span></div>';
+  h += '<div class="card"><div class="q">'+q.q+'</div><div class="opts" id="opts">';
+  q.options.forEach(function(opt, i){ h += '<button onclick="answer('+i+')">'+opt+'</button>'; });
+  h += '</div><div class="fb" id="fb"></div></div>';
+  render(h);
+}
+function answer(i){
+  var q = S.quiz.qs[S.quiz.idx]; var fb = $("fb"); var opts = $("opts").querySelectorAll("button");
+  opts.forEach(function(b){ b.disabled = true; });
+  var ok = i === q.answer;
+  opts[i].classList.add(ok ? "right" : "wrong");
+  if(!ok) opts[q.answer].classList.add("right");
+  fb.className = "fb " + (ok ? "ok" : "bad");
+  fb.textContent = ok ? "✅ آفرین! درست بود" : "❌ پاسخ درست: " + q.options[q.answer];
+  if(ok) S.quiz.correct++;
+  setTimeout(function(){
+    S.quiz.idx++;
+    if(S.quiz.idx >= S.quiz.qs.length) endQuiz();
+    else showQuestion();
+  }, ok ? 1200 : 2200);
+}
+function endQuiz(){
+  var total = S.quiz.qs.length; var correct = S.quiz.correct;
+  var pct = Math.round(correct/total*100);
+  var key = S.quiz.gid+"_"+S.quiz.sid+"_"+(S.quiz.ssid||"")+"_"+S.quiz.subid+"_"+S.quiz.cid+"_"+S.quiz.lid;
+  if(pct >= 60){ S.prog[key] = { best: pct }; saveProgress(); }
+  var msg = pct>=90?"🌟 فوق‌العاده!":pct>=70?"👍 خیلی خوب!":pct>=50?"💪 تلاش بیشتر":"📚 نیاز به مرور";
+  var h = '<div class="header"><span class="logo">'+(pct>=70?"🏆":"📝")+'</span><h1>پایان آزمون</h1></div>';
+  h += '<div class="card"><div class="score">'+correct+' از '+total+'</div><div class="percent">'+pct+'٪</div><p class="sub">'+msg+'</p>';
+  h += '<div style="display:grid;gap:12px;margin-top:18px">';
+  h += '<button class="btn" onclick="startQuiz(\''+S.quiz.gid+'\',\''+S.quiz.sid+'\',\''+S.quiz.ssid+'\',\''+S.quiz.subid+'\',\''+S.quiz.cid+'\',\''+S.quiz.lid+'\',\''+S.quiz.lv+'\')">🔄 تکرار آزمون</button>';
+  h += '<button class="btn sec" onclick="showChapter(\''+S.quiz.gid+'\',\''+S.quiz.sid+'\',\''+S.quiz.ssid+'\',\''+S.quiz.subid+'\',\''+S.quiz.cid+'\')">📖 بازگشت به فصل</button>';
+  h += '<button class="btn sec" onclick="showHome()">🏠 خانه</button></div></div>';
+  render(h);
+}
+
+loadProgress();
+loadAllData(function(){ showHome(); });
+</script>
+</body>
+</html>
